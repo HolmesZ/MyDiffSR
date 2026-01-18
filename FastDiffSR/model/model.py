@@ -156,8 +156,19 @@ class DDPM(BaseModel):
             network = self.netG
             if isinstance(self.netG, nn.DataParallel):
                 network = network.module
-            network.load_state_dict(torch.load(
-                gen_path), strict=(not self.opt['model']['finetune_norm']))
+            
+            # 兼容论文官方预训练模型加载
+            # Load state dict
+            state_dict = torch.load(gen_path)
+            # Remove keys related to feature_extractor if present
+            new_state_dict = OrderedDict()
+            for k, v in state_dict.items():
+                if not k.startswith('feature_extractor.'):
+                    new_state_dict[k] = v
+                else:
+                    logger.info('Ignoring key: {}'.format(k))
+
+            network.load_state_dict(new_state_dict, strict=(not self.opt['model']['finetune_norm']))
             if self.opt['phase'] == 'train':
                 # optimizer
                 opt = torch.load(opt_path)
