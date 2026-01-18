@@ -1,0 +1,21 @@
+name: fast-diff-sr-py39
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pytorch=1.9.1
+  - torchvision=0.10.1
+  - torchaudio=0.9.1
+  - cudatoolkit=11.3
+  - tqdm
+  - python-lmdb
+  - opencv
+  - scikit-image
+  - matplotlib
+  - lpips
+  - tensorboardx
+  - einops
+  - tensorboard
+prefix: /home/bd/miniforge3/envs/fast-diff-sr-py39

@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FastDiffSR Inference",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/FastDiffSR/infer.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "-p",
+                "val",
+                "-c",
+                "config/sr_fastdiffsr_infer_x4.json"
+            ],
+            "cwd": "${workspaceFolder}/FastDiffSR"
+        }
+    ]
+}
