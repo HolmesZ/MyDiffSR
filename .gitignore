@@ -5,3 +5,4 @@
 **/__pycache__/
 **/*.log
 **/checkpoint/
+**/paper_checkpoint/
