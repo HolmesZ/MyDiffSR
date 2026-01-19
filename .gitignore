@@ -6,3 +6,4 @@
 **/*.log
 **/checkpoint/
 **/paper_checkpoint/
+third/
