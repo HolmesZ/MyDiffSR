@@ -89,9 +89,11 @@ def define_G(opt):
         from .gdp_modules import diffusion, unet
     elif model_opt['which_model_G'] == 'fastdiffsr':
         from .fastdiffsr_modules import diffusion, unet
+    elif model_opt['which_model_G'] == 'mydiffsr':
+        from .mydiffsr_modules import diffusion, unet
     if ('norm_groups' not in model_opt['unet']) or model_opt['unet']['norm_groups'] is None:
         model_opt['unet']['norm_groups']=32
-    model = unet.UNet(
+    unet_kwargs = dict(
         in_channel=model_opt['unet']['in_channel'],
         out_channel=model_opt['unet']['out_channel'],
         norm_groups=model_opt['unet']['norm_groups'],
@@ -102,6 +104,18 @@ def define_G(opt):
         dropout=model_opt['unet']['dropout'],
         image_size=model_opt['diffusion']['image_size']
     )
+    if model_opt['which_model_G'] == 'mydiffsr':
+        unet_kwargs.update(dict(
+            use_rssb=model_opt['unet'].get('use_rssb', True),
+            rssb_res=model_opt['unet'].get('rssb_res', 64),
+            rssb_in_down=model_opt['unet'].get('rssb_in_down', True),
+            rssb_in_mid=model_opt['unet'].get('rssb_in_mid', True),
+            mamba_d_state=model_opt['unet'].get('mamba_d_state', 16),
+            mamba_d_conv=model_opt['unet'].get('mamba_d_conv', 3),
+            mamba_expand=model_opt['unet'].get('mamba_expand', 2),
+            rssb_drop_path=model_opt['unet'].get('rssb_drop_path', 0.0)
+        ))
+    model = unet.UNet(**unet_kwargs)
     netG = diffusion.GaussianDiffusion(
         model,
         image_size=model_opt['diffusion']['image_size'],
