@@ -91,6 +91,8 @@ def define_G(opt):
         from .fastdiffsr_modules import diffusion, unet
     elif model_opt['which_model_G'] == 'mydiffsr':
         from .mydiffsr_modules import diffusion, unet
+    elif model_opt['which_model_G'] == 'exdiffsr':
+        from .exdiffsr_modules import diffusion, unet
     if ('norm_groups' not in model_opt['unet']) or model_opt['unet']['norm_groups'] is None:
         model_opt['unet']['norm_groups']=32
     unet_kwargs = dict(
@@ -114,6 +116,27 @@ def define_G(opt):
             mamba_d_conv=model_opt['unet'].get('mamba_d_conv', 3),
             mamba_expand=model_opt['unet'].get('mamba_expand', 2),
             rssb_drop_path=model_opt['unet'].get('rssb_drop_path', 0.0)
+        ))
+    elif model_opt['which_model_G'] == 'exdiffsr':
+        unet_kwargs.update(dict(
+            # RSSB (MambaIR) 参数
+            use_rssb=model_opt['unet'].get('use_rssb', True),
+            rssb_res=model_opt['unet'].get('rssb_res', 64),
+            rssb_in_down=model_opt['unet'].get('rssb_in_down', True),
+            rssb_in_mid=model_opt['unet'].get('rssb_in_mid', True),
+            mamba_d_state=model_opt['unet'].get('mamba_d_state', 16),
+            mamba_d_conv=model_opt['unet'].get('mamba_d_conv', 3),
+            mamba_expand=model_opt['unet'].get('mamba_expand', 2),
+            rssb_drop_path=model_opt['unet'].get('rssb_drop_path', 0.0),
+            # HAT 参数
+            use_hat=model_opt['unet'].get('use_hat', True),
+            hat_res=model_opt['unet'].get('hat_res', 128),
+            hat_in_up=model_opt['unet'].get('hat_in_up', True),
+            hat_num_heads=model_opt['unet'].get('hat_num_heads', 4),
+            hat_window_size=model_opt['unet'].get('hat_window_size', 8),
+            hab_depth=model_opt['unet'].get('hab_depth', 2),
+            hat_mlp_ratio=model_opt['unet'].get('hat_mlp_ratio', 4.),
+            hat_drop_path=model_opt['unet'].get('hat_drop_path', 0.0)
         ))
     model = unet.UNet(**unet_kwargs)
     netG = diffusion.GaussianDiffusion(

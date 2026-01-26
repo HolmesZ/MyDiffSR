@@ -1,0 +1,112 @@
+{
+    "name": "sr_exdiffsr_infer_UCMx4",
+    "phase": "val",
+    "gpu_ids": [
+        0
+    ],
+    "path": {
+        "log": "logs",
+        "tb_logger": "tb_logger",
+        "results": "results",
+        "checkpoint": "checkpoint",
+        "resume_state": "experiments/sr_exdiffsr_train_64_256/checkpoint/best"
+    },
+    "datasets": {
+        "train": {
+            "name": "Train",
+            "mode": "LRHR",
+            "dataroot": "dataset/Train_64_256",
+            "datatype": "img",
+            "l_resolution": 64,
+            "r_resolution": 256,
+            "batch_size": 1,
+            "num_workers": 4,
+            "use_shuffle": true,
+            "data_len": -1,
+            "img_mask": "no"
+        },
+        "val": {
+            "name": "Test",
+            "mode": "LRHR",
+            "dataroot": "dataset/UCM_128_512",
+            "datatype": "img",
+            "l_resolution": 128,
+            "r_resolution": 512,
+            "data_len": -1,
+            "img_mask": "no"
+        }
+    },
+    "model": {
+        "which_model_G": "exdiffsr",
+        "finetune_norm": false,
+        "unet": {
+            "in_channel": 6,
+            "out_channel": 3,
+            "inner_channel": 64,
+            "channel_multiplier": [
+                1,
+                2,
+                4,
+                4
+            ],
+            "attn_res": [
+                16
+            ],
+            "res_blocks": 2,
+            "dropout": 0.2,
+            "use_rssb": true,
+            "rssb_res": 64,
+            "rssb_in_down": true,
+            "rssb_in_mid": true,
+            "mamba_d_state": 16,
+            "mamba_d_conv": 3,
+            "mamba_expand": 2,
+            "rssb_drop_path": 0.0,
+            "use_hat": true,
+            "hat_res": 128,
+            "hat_in_up": true,
+            "hat_num_heads": 4,
+            "hat_window_size": 8,
+            "hab_depth": 2,
+            "hat_mlp_ratio": 4.0,
+            "hat_drop_path": 0.0
+        },
+        "beta_schedule": {
+            "train": {
+                "schedule": "linear_cosine",
+                "n_timestep": 20,
+                "linear_start": 1e-6,
+                "linear_end": 1e-2
+            },
+            "val": {
+                "schedule": "linear_cosine",
+                "n_timestep": 20,
+                "linear_start": 1e-6,
+                "linear_end": 1e-2
+            }
+        },
+        "diffusion": {
+            "image_size": 256,
+            "channels": 3,
+            "conditional": true
+        }
+    },
+    "train": {
+        "n_iter": 915200,
+        "val_freq": 9152,
+        "save_checkpoint_freq": 9152,
+        "print_freq": 1144,
+        "optimizer": {
+            "type": "adam",
+            "lr": 2e-4
+        },
+        "ema_scheduler": {
+            "step_start_ema": 5000,
+            "update_ema_every": 1,
+            "ema_decay": 0.9999
+        }
+    },
+    "wandb": {
+        "project": "sr_exdiffsr_infer_UCMx4"
+    }
+}
