@@ -17,7 +17,8 @@ def calc_fid(paths, batch_size=1, device="cuda", dims=2048):
 # hr_path = "/data/mfe/FastDiffSR/MSI_SR_model_4/dataset/Test/Toronto"
 
 # 结果路径
-rslt_path = "/home/bd/super_resolution/FastDiffSR/FastDiffSR/experiments/sr_fastdiffsr_test_64_256_251230_171358_Toronto/results"
+rslt_path = "/home/bd/super_resolution/FastDiffSR/FastDiffSR/experiments/MyDiffSR/sr_mydiffsr_test_64_256_260112_114647_Potsdam/results"
+
 # 高分辨率图像路径
 hr_path = "/home/bd/super_resolution/FastDiffSR/FastDiffSR/dataset/Test/Potsdam"
 
