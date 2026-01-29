@@ -299,6 +299,13 @@ if __name__ == "__main__":
                     )
                     # tensorboard logger
                     tb_logger.add_scalar("psnr", avg_psnr, current_step)
+                    tb_logger.add_scalar("ssim", avg_ssim, current_step)
+                    tb_logger.add_scalar("mse", avg_mse, current_step)
+                    tb_logger.add_scalar("ergas", avg_ergas, current_step)
+                    tb_logger.add_scalar("lpips", avg_lpips, current_step)
+                    # bicubic基线对比
+                    tb_logger.add_scalar("bic_psnr", bic_psnr, current_step)
+                    tb_logger.add_scalar("bic_ssim", bic_ssim, current_step)
 
                     if wandb_logger:
                         wandb_logger.log_metrics(
