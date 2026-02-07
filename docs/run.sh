@@ -13,17 +13,17 @@ trap 'echo "❌ 脚本在第 $LINENO 行执行失败"; exit 1' ERR
 cd ../FastDiffSR
 echo "✓ 开始执行任务..."
 
-# echo "→ 执行任务1：64→256 Potsdam..."
-# python sr_mfe.py -p val -c config2/sr_fastdiffsr_test_64_256_Potsdam.json -log_eval
+echo "→ 执行任务1：64→256 Potsdam..."
+python sr_mfe.py -p val -c config2/sr_exdiffsr_test_64_256_Potsdam.json -log_eval
 
-# echo "→ 执行任务2：64→256 Toronto..."
-# python sr_mfe.py -p val -c config2/sr_fastdiffsr_test_64_256_Toronto.json -log_eval
+echo "→ 执行任务2：64→256 Toronto..."
+python sr_mfe.py -p val -c config2/sr_exdiffsr_test_64_256_Toronto.json -log_eval
 
-echo "→ 执行任务3：32→256 Potsdam..."
-python sr_mfe.py -p val -c config2/sr_fastdiffsr_test_32_256_Potsdam.json -log_eval
+# echo "→ 执行任务3：32→256 Potsdam..."
+# python sr_mfe.py -p val -c config2/sr_fastdiffsr_test_32_256_Potsdam.json -log_eval
 
-echo "→ 执行任务4: 32→256 Toronto..."
-python sr_mfe.py -p val -c config2/sr_fastdiffsr_test_32_256_Toronto.json -log_eval
+# echo "→ 执行任务4: 32→256 Toronto..."
+# python sr_mfe.py -p val -c config2/sr_fastdiffsr_test_32_256_Toronto.json -log_eval
 
 echo "✓ 所有任务完成！"
 
